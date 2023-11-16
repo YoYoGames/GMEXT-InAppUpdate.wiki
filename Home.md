@@ -114,7 +114,7 @@ Returns the in-app update priority for this update, as defined by the developer 
 
 **Returns:**
 
-> N/A
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -140,7 +140,7 @@ Returns the total number of bytes to be downloaded for this update.
 
 **Returns:**
 
-> N/A
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -203,13 +203,13 @@ Returns whether an update with the provided options is allowed.
 
 |Argument|Type|Description|
 |----|----|----|
-|update_option|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|inappupdate_IMMEDIATE or inappupdate_FLEXIBLE|
+|update_option|[AppUpdateType](home#appupdatetype)|The update type to check.|
 
 <br>
 
 **Returns:**
 
-> N/A
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -235,7 +235,7 @@ If an update is available or in progress, this method returns the number of days
 
 **Returns:**
 
-> N/A
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -261,7 +261,7 @@ If an update is available or in progress, this method returns the version code o
 
 **Returns:**
 
-> N/A
+> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -374,6 +374,10 @@ Returns whether an update is available for the app.
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # AppUpdateType
+
+These constants are referenced by the following functions:
+
+* [inappupdate_is_update_type_allowed](home#inappupdate_is_update_type_allowed)
 
 <br>
 
