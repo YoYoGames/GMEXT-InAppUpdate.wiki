@@ -18,6 +18,7 @@ This module offers a collection of functions designed to address specific tasks 
 * [inappupdate_install_status](home#inappupdate_install_status)
 * [inappupdate_bytes_downloaded](home#inappupdate_bytes_downloaded)
 * [inappupdate_update_availability](home#inappupdate_update_availability)
+* [inappupdate_complete_flexible_update](home#inappupdate_complete_flexible_update)
 
 ## Constants
 
@@ -25,6 +26,7 @@ This module includes a set of predefined constants that can be utilized for vari
 
 * [AppUpdateType](home#appupdatetype)
 * [UpdateAvailability](home#updateavailability)
+* [UpdatePromptResult](home#updatepromptresult)
 * [InstallStatus](home#installstatus)
 
 <br>
@@ -47,6 +49,10 @@ Returns the package name for the app to be updated.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -63,7 +69,7 @@ Returns the package name for the app to be updated.
 
 Requests the update availability for the current app, an intent to start an update flow, and, if applicable, the state of updates currently in progress.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
@@ -75,6 +81,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -83,12 +93,12 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inappupdate_request_info"`|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The status code|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inappupdate_request_info"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The status code|
 
 <br>
 
@@ -112,9 +122,13 @@ Returns the in-app update priority for this update, as defined by the developer 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -138,9 +152,13 @@ Returns the total number of bytes to be downloaded for this update.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -152,9 +170,9 @@ Returns the total number of bytes to be downloaded for this update.
 
 # inappupdate_show
 
-Display a update popup
+Display a update popup and register a listener for install status updates.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
@@ -166,6 +184,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -174,12 +196,25 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+
+Triggered when the update flow completes (user accepts/declines)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inappupdate_show"`|
-|result|[UpdateAvailability](home#updateavailability)||
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inappupdate_show"`|
+|result|[UpdatePromptResult](home#updatepromptresult)|The result code from the update flow|
+
+<br>
+
+Triggered during flexible updates to report download/install progress
+
+|Key|Type|Description|
+|----|----|----|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inappupdate_install_status_update"`|
+|install_status|[InstallStatus](home#installstatus)|The current install status|
+|bytes_downloaded|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Number of bytes downloaded so far|
+|total_bytes_to_download|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Total bytes to download for this update|
 
 <br>
 
@@ -207,9 +242,13 @@ Returns whether an update with the provided options is allowed.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -233,9 +272,13 @@ If an update is available or in progress, this method returns the number of days
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -259,9 +302,13 @@ If an update is available or in progress, this method returns the version code o
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -280,6 +327,10 @@ If an update is available or in progress, this method returns the version code o
 > ```gml
 > inappupdate_info_availability()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -309,6 +360,10 @@ Returns the progress status of the update.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [InstallStatus](home#installstatus)
@@ -332,6 +387,10 @@ Returns the number of bytes downloaded so far.
 > ```gml
 > inappupdate_bytes_downloaded()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -361,9 +420,43 @@ Returns whether an update is available for the app.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [UpdateAvailability](home#updateavailability)
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# inappupdate_complete_flexible_update
+
+Completes a flexible in-app update that has finished downloading and triggers the installation process. The system will automatically restart the app once installation is complete. This function should only be called after receiving confirmation that a flexible update has been successfully downloaded (install status indicates download completion). Calling this function when no update is ready will have no effect.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> inappupdate_complete_flexible_update()
+> ```
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> N/A
 
 <br>
 
@@ -396,7 +489,6 @@ These constants are referenced by the following functions:
 
 These constants are referenced by the following functions:
 
-* [inappupdate_show](home#inappupdate_show)
 * [inappupdate_update_availability](home#inappupdate_update_availability)
 
 <br>
@@ -413,10 +505,31 @@ These constants are referenced by the following functions:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# UpdatePromptResult
+
+These constants are referenced by the following functions:
+
+* [inappupdate_show](home#inappupdate_show)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`InAppUpdate_UPDATE_PROMPT_OK`||
+|`InAppUpdate_UPDATE_PROMPT_FAILED`||
+|`InAppUpdate_UPDATE_PROMPT_CANCELED`||
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # InstallStatus
 
 These constants are referenced by the following functions:
 
+* [inappupdate_show](home#inappupdate_show)
 * [inappupdate_install_status](home#inappupdate_install_status)
 
 <br>
